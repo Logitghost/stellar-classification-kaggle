@@ -1,23 +1,23 @@
-#Stellar Object Classification
+# Stellar Object Classification
 
 A Machine Learning project to classify astronomical objects into **GALAXY, QSO, and STAR** using observational and photometric data.
 
 Built using the **Kaggle Playground Series – S6E6** dataset.
 
-##Tech Stack
+## Tech Stack
 - Python, NumPy, Pandas
 - Scikit-learn, LightGBM
 - YData Profiling
 - Kaggle Notebooks
 
-##Approach
+## Approach
 
 - **EDA:** Explored dataset distributions and feature relationships using YData Profiling.
 - **Feature Engineering:** Created photometric colour indices (`g-r`, `r-i`, `u-g`), Cartesian astronomical coordinates, and trigonometric coordinate transformations.
 - **Preprocessing:** Applied Label Encoding, One-Hot Encoding, and StandardScaler.
 - **Model Development:** Experimented with Logistic Regression and LightGBM.
 
-##Model Performance
+## Model Performance
 
 | Metric | Logistic Regression | LightGBM |
 |---|---:|---:|
@@ -27,7 +27,7 @@ Built using the **Kaggle Playground Series – S6E6** dataset.
 
 *Evaluated on a held-out validation set of 115,470 samples.*
 
-##Getting Started
+## Getting Started
 
 ### 1. Clone the repository
 
@@ -58,14 +58,14 @@ Open the project notebook and execute the cells to train the models and generate
 
 **Note:** Update the dataset file paths in the notebook to match your local directory.
 
-##Key Learnings
+## Key Learnings
 
 - Feature engineering for astronomical datasets.
 - Multi-class classification and model evaluation.
 - Working with large-scale structured datasets.
 - Comparing traditional ML algorithms with gradient boosting.
 
-##Author
+## Author
 
 **Ridima Jain**
 
