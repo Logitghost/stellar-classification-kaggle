@@ -1,36 +1,72 @@
-# Stellar Classification — Kaggle Playground Series (S6E6)
+#Stellar Object Classification
 
-## Overview
-Multi-class classification to predict stellar object type from photometric and spatial data,
-built for Kaggle's Playground Series S6E6 competition.
+A Machine Learning project to classify astronomical objects into **GALAXY, QSO, and STAR** using observational and photometric data.
 
-## Dataset
-- Source: Kaggle (playground-series-s6e6)
-- Type: Tabular, multi-class classification
-- Target: `class` (stellar object type)
+Built using the **Kaggle Playground Series – S6E6** dataset.
 
-## What I Did
+##Tech Stack
+- Python, NumPy, Pandas
+- Scikit-learn, LightGBM
+- YData Profiling
+- Kaggle Notebooks
 
-### Feature Engineering
-- Color indices from photometric bands: `g - r`, `r - i`, `u - g`
-- Converted equatorial coordinates (RA/Dec) to 3D Cartesian (x, y, z) to capture spatial structure
-- Derived redshift indicator flag and trigonometric encodings (sin/cos) of right ascension
-- One-hot encoded categorical fields (`galaxy_population`, `spectral_type`)
+##Approach
 
-### Preprocessing
-- Standard scaling on numeric features
-- Train/test split with stratification handled via `class_weight='balanced'`
+- **EDA:** Explored dataset distributions and feature relationships using YData Profiling.
+- **Feature Engineering:** Created photometric colour indices (`g-r`, `r-i`, `u-g`), Cartesian astronomical coordinates, and trigonometric coordinate transformations.
+- **Preprocessing:** Applied Label Encoding, One-Hot Encoding, and StandardScaler.
+- **Model Development:** Experimented with Logistic Regression and LightGBM.
 
-### Models Used
-- Logistic Regression (baseline)
-- LightGBM (tuned: 5000 estimators, learning rate 0.05, max depth 8, L1/L2 regularization)
+##Model Performance
 
-## Results
-Benchmarked classifiers on precision/recall/F1 across all three stellar classes, using
-domain-informed features to improve separability — placed in the top 44% of the competition.
+| Metric | Logistic Regression | LightGBM |
+|---|---:|---:|
+| Accuracy | 90% | **97%** |
+| Macro F1-score | 0.87 | **0.96** |
+| Weighted F1-score | 0.90 | **0.97** |
 
-## Key Learnings
-- Domain-specific feature engineering (astronomical color indices, coordinate transforms)
-  moved the needle more than model complexity
-- Balanced class weighting mattered more than resampling here
+*Evaluated on a held-out validation set of 115,470 samples.*
 
+##Getting Started
+
+### 1. Clone the repository
+
+```bash
+git clone <your-repository-url>
+cd <repository-name>
+```
+
+### 2. Install dependencies
+
+```bash
+pip install numpy pandas scikit-learn lightgbm ydata-profiling notebook
+```
+
+### 3. Download the dataset
+
+Download the dataset from [Kaggle – Playground Series S6E6](https://www.kaggle.com/competitions/playground-series-s6e6).
+
+Place `train.csv` and `test.csv` in your project directory.
+
+### 4. Run the notebook
+
+```bash
+jupyter notebook
+```
+
+Open the project notebook and execute the cells to train the models and generate `submission.csv`.
+
+**Note:** Update the dataset file paths in the notebook to match your local directory.
+
+##Key Learnings
+
+- Feature engineering for astronomical datasets.
+- Multi-class classification and model evaluation.
+- Working with large-scale structured datasets.
+- Comparing traditional ML algorithms with gradient boosting.
+
+##Author
+
+**Ridima Jain**
+
+[GitHub](https://github.com/Logitghost)
